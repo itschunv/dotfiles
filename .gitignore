@@ -1,0 +1,17 @@
+# Local/machine-specific files
+*.local
+.zshrc.local
+
+# Secrets
+*.secret
+*.private
+*credentials*
+*secret*
+
+# macOS
+.DS_Store
+
+# Backup files
+*.bak
+*.backup
+*~
