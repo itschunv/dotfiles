@@ -1,112 +1,35 @@
-# 🛠 Dotfiles
+# dotfiles
 
-Personal dotfiles for macOS development environment.
+macOS development environment — zsh, git, a `Brewfile`, and an idempotent installer.
 
-## Quick Start
+## Install
 
 ```bash
-# Clone the repo
 git clone git@github.com:itschunv/dotfiles.git ~/dotfiles
-
-# Run the installer
 cd ~/dotfiles && ./install.sh
 ```
 
-## What's Included
+`install.sh` symlinks the configs into `$HOME`, backs up anything it would overwrite to
+`~/.dotfiles_backup/<timestamp>/`, installs Homebrew if missing, and runs `brew bundle`.
+Re-running is safe — already-linked files are skipped.
+
+## Contents
 
 | File | Purpose |
 |------|---------|
-| `zprofile` | Login shell setup (PATH, environment variables) |
-| `zshrc` | Interactive shell config (aliases, functions, prompt) |
-| `gitconfig` | Git configuration and aliases |
-| `gitignore_global` | Global gitignore patterns |
-| `Brewfile` | Homebrew packages and casks |
-| `install.sh` | Automated setup script |
+| `zprofile` | Login shell — `PATH`, environment, version-manager init |
+| `zshrc` | Interactive shell — aliases, functions, prompt |
+| `gitconfig` | Git config and aliases |
+| `gitignore_global` | Global ignore patterns |
+| `Brewfile` | Homebrew formulae and casks (`brew bundle`) |
+| `install.sh` | Symlink + bootstrap script |
 
-## Version Managers
+## Language toolchains
 
-This setup uses version managers for language isolation:
+Languages are isolated with per-language version managers rather than system installs:
 
-| Language | Manager | Config File |
-|----------|---------|-------------|
-| Go | [goenv](https://github.com/go-nv/goenv) | `.goenv/version` |
-| Python | [pyenv](https://github.com/pyenv/pyenv) | `.python-version` |
-| Node.js | [nodenv](https://github.com/nodenv/nodenv) | `.node-version` |
-
-### Install Language Versions
-
-```bash
-# Go
-goenv install 1.24.9
-goenv global 1.24.9
-
-# Python
-pyenv install 3.11.3
-pyenv global 3.11.3
-
-# Node.js
-nodenv install 20.19.1
-nodenv global 20.19.1
-```
-
-## Useful Commands
-
-```bash
-# Check all versions
-versions
-
-# Quick project navigation (defined in .zshrc)
-proj be     # → Go backend
-proj py     # → Python service
-proj fe     # → Frontend (Next.js)
-
-# Reload shell config
-reload
-
-# Edit configs
-zshrc       # Edit .zshrc
-zprofile    # Edit .zprofile
-```
-
-## Shell Structure
-
-```
-~/.zprofile          # Runs once per login session
-    ↓
-    └── Sets PATH, Homebrew, version manager shims
-
-~/.zshrc             # Runs for each interactive shell
-    ↓
-    └── Oh My Zsh, aliases, functions, completions
-
-~/.zshrc.local       # (Optional) Machine-specific overrides
-```
-
-## Adding New Packages
-
-```bash
-# Add a package
-brew install <package>
-
-# Update Brewfile
-brew bundle dump --file=~/dotfiles/Brewfile --force
-
-# Commit changes
-cd ~/dotfiles && git add Brewfile && git commit -m "Add <package>"
-```
-
-## Local Overrides
-
-For machine-specific settings or secrets, create `~/.zshrc.local`:
-
-```bash
-# Example ~/.zshrc.local
-export SECRET_API_KEY="xxx"
-export WORK_EMAIL="work@company.com"
-```
-
-This file is gitignored and won't be committed.
-
-## License
-
-MIT
+| Language | Manager |
+|----------|---------|
+| Go | [goenv](https://github.com/go-nv/goenv) |
+| Python | [pyenv](https://github.com/pyenv/pyenv) |
+| Node | [nodenv](https://github.com/nodenv/nodenv) |
